@@ -3,7 +3,7 @@ pipeline{
     tools{
         maven 'mymaven'
     }
-    // Pipleline level ENV variables
+    // Pipeline lvl environment
     environment{
         AppName = 'AddressBookApp'
         Build_Env = 'Dev'
