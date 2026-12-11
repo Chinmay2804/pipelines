@@ -1,0 +1,49 @@
+name: Java CI/CD
+
+on:
+  push:
+    branches: [ master ] # Trigger on push to the main branch
+
+jobs:
+  build-and-review:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout code
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          repository: https://github.com/Sonal0409/DevOpsCodeDemo.git # Specify the repository to clone
+          token: ${{ secrets.GITHUB_TOKEN }} # Use a token for authentication if needed
+
+      # Step 2: Set up JDK
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven # Cache Maven dependencies
+
+      # Step 3: Build the project
+      - name: Build with Maven
+        run: mvn -B package --file pom.xml
+
+      # Step 4: Run code review (example using a placeholder step)
+      # In a real scenario, you would integrate a code analysis tool here.
+      # Examples: SonarQube, CodeQL, or a custom script.
+      - name: Run Code Review
+        run: |
+          echo "Running code review..."
+          # Replace this with your actual code review command
+          # Example for a dummy check: mvn verify # (assuming 'verify' runs some checks)
+          # Example for CodeQL (requires setup):
+          #   - uses: github/codeql-action/init@v3
+          #   - uses: github/codeql-action/analyze@v3
+          echo "Code review step completed."
+
+      # Step 5: (Optional) Archive build artifacts
+      - name: Archive build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifact
+          path: target/ # Assuming Maven builds artifacts into the 'target' directory
