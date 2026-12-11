@@ -1,0 +1,21 @@
+@Library('shared') _
+pipeline {
+    agent any
+    tools {
+        maven 'mymaven'
+    }
+    stages {
+        stage('Checkout Code') {
+            steps {
+                repo('https://github.com/Sonal0409/DevOpsCodeDemo.git')
+            }
+        }
+        stage('Build and Compile code') {
+            steps {
+                build('Compile')
+                build('Build')
+                filterlogs('Warning', 5)
+            }
+        }
+    }
+}

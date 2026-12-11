@@ -1,0 +1,11 @@
+name: workflow
+on: workflow_dispatch
+
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Exec command 1
+        run: echo "from step1"
+      - name: Exec command 2
+        run: echo "from step2"

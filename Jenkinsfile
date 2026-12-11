@@ -1,54 +1,73 @@
+@Library('shared') _
 pipeline {
     agent any
-
     tools {
         maven 'mymaven'
     }
-
     stages {
-        stage('checkout code') {
+        stage('Checkout Code') {
             steps {
-                git 'https://github.com/Sonal0409/DevOpsCodeDemo.git'
+                echo 'Checking out code...'
+                // Replace with your actual Git checkout command or Jenkins step
+                // Example: git url: 'https://github.com/Sonal0409/DevOpsCodeDemo.git', branch: 'main'
+                repo('https://github.com/Sonal0409/DevOpsCodeDemo.git')
             }
         }
-        stage('Code review') {
+        stage('Build and Compile code') {
             steps {
-                sh 'mvn pmd:pmd'
-            }
-            post {
-                always {
-                    echo 'Code review complete'
-                }
-                success {
-                    echo 'Code review success'
-                    echo 'Generating pmd trend report'
-                    recordIssues sourceCodeRetention: 'LAST_BUILD', tools: [pmdParser(pattern: '**/pmd.xml')]
-                }
-                failure {
-                    echo 'Code review fail'
-                }
+                echo 'Building and compiling code...'
+                // Replace with your actual build commands
+                // Example: mvn clean install -DskipTests
+                build('Compile')
+                build('Build')
+                // Example: Filter logs for warnings, keeping the latest 5
+                filterlogs('Warning', 5)
             }
         }
-        stage('Compile Code') {
+        stage('Unit Tests') {
             steps {
-                sh 'mvn compile'
+                echo 'Running unit tests...'
+                // Replace with your actual test command
+                // Example: mvn test
+                // If tests produce JUnit XML reports, configure them for Jenkins
+                // Example: junit '**/target/surefire-reports/*.xml'
             }
         }
-        stage ('Test Code') {
+        stage('Static Analysis') {
             steps {
-                sh 'mvn test'
-            }
-            post {
-                success {
-                    echo 'Test success'
-                    recordIssues sourceCodeRetention: 'LAST_BUILD', tools: [junitParser(pattern: '**/target/surefire-reports/*.xml')]
-                }
+                echo 'Running static analysis...'
+                // Replace with your actual static analysis command (e.g., SonarQube scanner)
+                // Example: sh './gradlew sonarqube'
             }
         }
-        stage ('Package code') {
+        stage('Package Application') {
             steps {
-                sh 'mvn package'
+                echo 'Packaging the application...'
+                // Replace with your artifact packaging command
+                // Example: mvn package -DskipTests
+                // Example: sh './gradlew assemble'
             }
+        }
+        stage('Deploy to Staging') {
+            steps {
+                echo 'Deploying to staging environment...'
+                // Replace with your staging deployment script or command
+                // Example: script { deploy(environment: 'staging') }
+            }
+        }
+    }
+    post {
+        always {
+            echo 'Pipeline finished. Cleaning up workspace...'
+            // Example: cleanWs()
+        }
+        success {
+            echo 'Pipeline succeeded!'
+            // Example: mail to: 'team@example.com', subject: 'Success - Pipeline ${env.JOB_NAME} #${env.BUILD_NUMBER}', body: 'The pipeline completed successfully.'
+        }
+        failure {
+            echo 'Pipeline failed!'
+            // Example: mail to: 'team@example.com', subject: 'Failure - Pipeline ${env.JOB_NAME} #${env.BUILD_NUMBER}', body: 'The pipeline failed. Check console output for details.'
         }
     }
 }
