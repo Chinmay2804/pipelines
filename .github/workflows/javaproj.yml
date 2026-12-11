@@ -13,7 +13,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          repository: https://github.com/Sonal0409/DevOpsCodeDemo.git # Specify the repository to clone
+          repository: Sonal0409/DevOpsCodeDemo # Specify the repository to clone
           token: ${{ secrets.GITHUB_TOKEN }} # Use a token for authentication if needed
 
       # Step 2: Set up JDK
