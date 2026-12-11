@@ -1,0 +1,29 @@
+name: Deploy Application
+
+on:
+  workflow_run:
+    workflows: ["Build and Upload Artifact"] # Must exactly match the 'name' in build.yml
+    types:
+      - completed # This event type signifies the workflow has finished
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Only run if the build workflow was successful
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: app-artifact # Must match the name used in 'build.yml'
+          path: ./downloaded_artifact # Specify a local path to download the artifact to
+
+      - name: Simulate Deployment
+        run: |
+          echo "Artifact downloaded successfully!"
+          echo "Simulating deployment of the application..."
+          # In a real-world scenario, you would place your deployment commands here.
+          # For example, copying the artifact to a server, running deployment scripts, etc.
+          ls -R ./downloaded_artifact # List the contents of the downloaded artifact for verification
+          echo "Deployment simulation complete."
