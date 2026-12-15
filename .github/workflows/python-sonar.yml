@@ -18,7 +18,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5 # Using v5 for Python setup
         with:
-          python-version: '3.9' # Specify your desired Python version
+          python-version: '3.11' # Specify your desired Python version
           cache: 'pip' # Cache pip dependencies
 
       - name: Create virtual environment
