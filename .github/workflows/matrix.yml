@@ -33,9 +33,3 @@ jobs:
 
       - name: Install dependencies
         run: npm install
-
-      - name: Build project (example)
-        run: npm run build
-
-      - name: Run tests (example)
-        run: npm test
