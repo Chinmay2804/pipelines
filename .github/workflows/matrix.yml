@@ -8,7 +8,7 @@ jobs:
     strategy:
       matrix:
         node-version: [14, 18, 21]
-        runner-os: ["ubuntu-latest", "windows"]
+        runner-os: ["ubuntu-latest", "windows-latest"]
 
     steps:
       - name: Checkout code
