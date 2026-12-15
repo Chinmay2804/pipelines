@@ -1,0 +1,32 @@
+name: Matrix based
+
+on: workflow_dispatch
+
+jobs:
+  build: # Renamed from job1 to 'build' for clarity, a common practice
+    runs-on: ${{ matrix.runner-os }} # Use the OS from the matrix
+    strategy:
+      matrix:
+        node-version: [14, 18, 21]
+        runner-os: ["ubuntu-latest", "windows"]
+        # Add more configurations here if needed, e.g., different build steps
+        # example-config: ["A", "B"]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4 # Action to set up Node.js environment
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm' # Cache npm dependencies
+
+      - name: Display Node.js version
+        run: node -v
+
+      - name: Display npm version
+        run: npm -v
+
+      - name: Run a script (example)
+        run: echo "Running on ${{ matrix.runner-os }} with Node.js ${{ matrix.node-version }}"
