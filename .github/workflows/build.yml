@@ -2,7 +2,7 @@ name: Build and Upload Artifact
 
 on:
   push:
-    branches: [ master ] # Trigger on push to the main branch
+    branches: [ main ] # Trigger on push to the main branch
 
 jobs:
   build:
