@@ -1,0 +1,68 @@
+name: SonarQube
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+    name: Build and analyze
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4 # Using v4, which is the latest stable
+        with:
+          fetch-depth: 0  # Fetch all history for accurate analysis
+
+      - name: Set up Python
+        uses: actions/setup-python@v5 # Using v5 for Python setup
+        with:
+          python-version: '3.9' # Specify your desired Python version
+          cache: 'pip' # Cache pip dependencies
+
+      - name: Create virtual environment
+        run: python -m venv .venv
+        # Note: Activation is handled implicitly by subsequent steps when using 'runs-on: ubuntu-latest'
+        # or explicitly by prefixing commands: source .venv/bin/activate
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt # Assumes you have a requirements.txt file
+          # If you have build dependencies for SonarQube, install them here as well
+          # e.g., pip install sonar-scanner-cli
+
+      - name: Build and Run Python Code
+        run: |
+          echo "Running build and test steps..."
+          # Replace these with your actual build and run commands.
+          # Example: If you have tests to run:
+          # python -m unittest discover
+          # Example: If you have a main script to run:
+          # python your_main_script.py
+          echo "Build and run steps completed."
+
+      - name: Cache SonarQube packages
+        uses: actions/cache@v4 # Using v4 for cache action
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar-${{ hashFiles('**/sonar-project.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-sonar-
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v1.7.0 # Using a recent stable version
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          # Ensure these properties match your project setup
+          # For Python, you might need to specify the source directory and tests directory
+          # Example:
+          # projectBaseDir: src/
+          # extraProperties: |
+          #   sonar.python.version=3.9
+          #   sonar.tests.py.source=tests/
+          # You might also need to configure sonar-project.properties in your repo
+          organization: sonar-test-chinmay
+          projectKey: sonar-test-chinmay_sonar-test-chinmay-2026
