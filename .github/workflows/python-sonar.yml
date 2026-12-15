@@ -52,14 +52,11 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
-          # Pass organization and projectKey directly as inputs to the action
-          # These should be directly under 'with:'
           organization: sonar-test-chinmay
           projectKey: sonar-test-chinmay_sonar-test-chinmay-2026
-          # The 'args' property is used to pass additional arguments to the scanner
-          args: >
-            -Dsonar.organization=${{ secrets.SONAR_TOKEN }} # Example for passing token via args if needed, though env is preferred
-            -Dsonar.sources=.
-            # -Dsonar.tests=tests/ # Uncomment and adjust if you have a tests directory
-            # -Dsonar.python.version=3.11 # Uncomment if needed
-            # -Dsonar.python.executable=.venv/bin/python # Uncomment if needed
+          # Use extraProperties for Python-specific settings and any other scanner properties
+          extraProperties: |
+            sonar.sources=.
+            sonar.python.version=3.11
+            # sonar.tests=tests/ # Uncomment and adjust if you have a tests directory
+            # sonar.python.executable=.venv/bin/python # Uncomment if needed
