@@ -15,7 +15,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          repository: Sonal0409/python-task-manager  # Specify the repository containing your Python project
+          repository: Sonal0409/python-task-manager
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
@@ -32,16 +32,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          # Removed: pip install sonar-scanner-cli (This is not a pip package)
 
       - name: Build and Run Python Code
         run: |
           echo "Running build and test steps..."
-          # Example: If your project has a main script named main.py
-          # python main.py
-          # If you have tests to run, uncomment and adjust:
-          # python -m pip install pytest # Install pytest if not in requirements.txt
-          # python -m pytest
           echo "Build and run steps completed."
 
       - name: Cache SonarQube packages
@@ -56,12 +50,11 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
-          organization: sonar-test-chinmay
-          projectKey: sonar-test-chinmay_sonar-test-chinmay-2026
-          # These extraProperties might be needed for Python projects:
-          # extraProperties: |
-          #   sonar.python.version=3.11
-          #   sonar.sources=.
-          #   sonar.tests=tests/ # Adjust if your tests are in a different directory
-          #   # If you need to specify the Python executable for analysis:
-          #   # sonar.python.executable=.venv/bin/python
+          # Pass organization and projectKey within extraProperties
+          extraProperties: |
+            sonar.organization=sonar-test-chinmay
+            sonar.projectKey=sonar-test-chinmay_sonar-test-chinmay-2026
+            sonar.python.version=3.11
+            sonar.sources=.
+            # sonar.tests=tests/ # Uncomment and adjust if you have a tests directory
+            # sonar.python.executable=.venv/bin/python # Uncomment if needed
