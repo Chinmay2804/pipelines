@@ -1,23 +1,68 @@
 name: Matrix based
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      target_os:
+        description: 'Select the operating system to run the job on'
+        required: true
+        type: choice
+        options:
+        - build_ubuntu
+        - build_windows
+        - all # Option to run on both
 
 jobs:
-  build:
-    runs-on: ${{ matrix.runner-os }}
+  build_ubuntu:
+    name: Build on Ubuntu
+    runs-on: ubuntu-latest
+    if: ${{ github.event.inputs.target_os == 'ubuntu-latest' || github.event.inputs.target_os == 'all' }} # Conditionally run this job
     strategy:
       matrix:
         node-version: [14, 18, 21]
-        runner-os: ["ubuntu-latest", "windows-latest"]
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          # Removed the .git extension from the repository name
           repository: LloydJanseVanRensburg/mini-mern-ecommerce-project
           token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0 # Fetch all history
+          fetch-depth: 0
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Display Node.js version
+        run: node -v
+
+      - name: Display npm version
+        run: npm -v
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build project (example)
+        run: npm run build
+
+      - name: Run tests (example)
+        run: npm test
+
+  build_windows:
+    name: Build on Windows
+    runs-on: windows-latest
+    if: ${{ github.event.inputs.target_os == 'windows-latest' || github.event.inputs.target_os == 'all' }} # Conditionally run this job
+    strategy:
+      matrix:
+        node-version: [14, 18, 21]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          repository: LloydJanseVanRensburg/mini-mern-ecommerce-project
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
 
       - name: Set up Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
