@@ -51,11 +51,11 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
-          # Define ALL mandatory and optional properties within extraProperties
           extraProperties: |
             sonar.organization=sonar-test-chinmay
             sonar.projectKey=sonar-test-chinmay_sonar-test-chinmay-2026
             sonar.sources=.
             sonar.python.version=3.11
+            sonar.verbose=true  # Added for verbose logging
             # sonar.tests=tests/ # Uncomment and adjust if you have a tests directory
             # sonar.python.executable=.venv/bin/python # Uncomment if needed
