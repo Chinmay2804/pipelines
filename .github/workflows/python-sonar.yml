@@ -32,10 +32,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          # If you need other Python tools for analysis, install them here.
 
       - name: Build and Run Python Code
         run: |
           echo "Running build and test steps..."
+          # Add your actual build/test commands here
           echo "Build and run steps completed."
 
       - name: Cache SonarQube packages
@@ -50,11 +52,14 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
-          # Pass organization and projectKey within extraProperties
-          extraProperties: |
-            sonar.organization=sonar-test-chinmay
-            sonar.projectKey=sonar-test-chinmay_sonar-test-chinmay-2026
-            sonar.python.version=3.11
-            sonar.sources=.
-            # sonar.tests=tests/ # Uncomment and adjust if you have a tests directory
-            # sonar.python.executable=.venv/bin/python # Uncomment if needed
+          # Pass organization and projectKey directly as inputs to the action
+          # These should be directly under 'with:'
+          organization: sonar-test-chinmay
+          projectKey: sonar-test-chinmay_sonar-test-chinmay-2026
+          # The 'args' property is used to pass additional arguments to the scanner
+          args: >
+            -Dsonar.organization=${{ secrets.SONAR_TOKEN }} # Example for passing token via args if needed, though env is preferred
+            -Dsonar.sources=.
+            # -Dsonar.tests=tests/ # Uncomment and adjust if you have a tests directory
+            # -Dsonar.python.version=3.11 # Uncomment if needed
+            # -Dsonar.python.executable=.venv/bin/python # Uncomment if needed
