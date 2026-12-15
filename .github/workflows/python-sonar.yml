@@ -15,7 +15,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          repository: Sonal0409/DevOpsCodeDemo  # Specify the repository containing your Python project
+          repository: Sonal0409/python-task-manager  # Specify the repository containing your Python project
           token: ${{ secrets.GITHUB_TOKEN }} # Use a token if the repo is private or for finer control
           fetch-depth: 0
 
