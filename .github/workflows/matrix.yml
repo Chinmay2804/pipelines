@@ -1,26 +1,28 @@
 name: Matrix based
 
-on: workflow_dispatch
+on: workflow_dispatch # Changed trigger to workflow_dispatch for manual triggering
 
 jobs:
-  build: # Renamed from job1 to 'build' for clarity, a common practice
-    runs-on: ${{ matrix.runner-os }} # Use the OS from the matrix
+  build:
+    runs-on: ${{ matrix.runner-os }}
     strategy:
       matrix:
         node-version: [14, 18, 21]
         runner-os: ["ubuntu-latest", "windows"]
-        # Add more configurations here if needed, e.g., different build steps
-        # example-config: ["A", "B"]
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          repository: LloydJanseVanRensburg/mini-mern-ecommerce-project.git # Specify the repository to clone
+          token: ${{ secrets.GITHUB_TOKEN }} # Use token for private repos or to avoid rate limits
+          fetch-depth: 0 # Fetch all history
 
       - name: Set up Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4 # Action to set up Node.js environment
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'npm' # Cache npm dependencies
+          cache: 'npm'
 
       - name: Display Node.js version
         run: node -v
@@ -28,5 +30,11 @@ jobs:
       - name: Display npm version
         run: npm -v
 
-      - name: Run a script (example)
-        run: echo "Running on ${{ matrix.runner-os }} with Node.js ${{ matrix.node-version }}"
+      - name: Install dependencies
+        run: npm install # Use npm install to install project dependencies
+
+      - name: Build project (example)
+        run: npm run build # Assuming there's a 'build' script in package.json
+
+      - name: Run tests (example)
+        run: npm test # Assuming there's a 'test' script in package.json
