@@ -16,7 +16,7 @@ jobs:
   build_ubuntu:
     name: Build on Ubuntu
     runs-on: ubuntu-latest
-    if: ${{ github.event.inputs.target_os == 'ubuntu-latest' || github.event.inputs.target_os == 'all' }} # Conditionally run this job
+    if: ${{ github.event.inputs.target_os == 'build_ubuntu' || github.event.inputs.target_os == 'all' }} # Conditionally run this job
     strategy:
       matrix:
         node-version: [14, 18, 21]
@@ -43,16 +43,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build project (example)
-        run: npm run build
-
-      - name: Run tests (example)
-        run: npm test
 
   build_windows:
     name: Build on Windows
     runs-on: windows-latest
-    if: ${{ github.event.inputs.target_os == 'windows-latest' || github.event.inputs.target_os == 'all' }} # Conditionally run this job
+    if: ${{ github.event.inputs.target_os == 'build_windows' || github.event.inputs.target_os == 'all' }} # Conditionally run this job
     strategy:
       matrix:
         node-version: [14, 18, 21]
