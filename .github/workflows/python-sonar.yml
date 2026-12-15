@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Sonal0409/python-task-manager  # Specify the repository containing your Python project
-          token: ${{ secrets.GITHUB_TOKEN }} # Use a token if the repo is private or for finer control
+          token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
       - name: Set up Python
@@ -32,13 +32,16 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install sonar-scanner-cli
+          # Removed: pip install sonar-scanner-cli (This is not a pip package)
 
       - name: Build and Run Python Code
         run: |
           echo "Running build and test steps..."
           # Example: If your project has a main script named main.py
           # python main.py
+          # If you have tests to run, uncomment and adjust:
+          # python -m pip install pytest # Install pytest if not in requirements.txt
+          # python -m pytest
           echo "Build and run steps completed."
 
       - name: Cache SonarQube packages
@@ -60,4 +63,5 @@ jobs:
           #   sonar.python.version=3.11
           #   sonar.sources=.
           #   sonar.tests=tests/ # Adjust if your tests are in a different directory
-          #   sonar.python.version=3.11
+          #   # If you need to specify the Python executable for analysis:
+          #   # sonar.python.executable=.venv/bin/python
